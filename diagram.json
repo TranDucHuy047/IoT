@@ -1,0 +1,30 @@
+{
+    "version": 1,
+    "author": "SmartClothesline",
+    "editor": "wokwi",
+    "parts": [
+      { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 60, "left": 150, "attrs": {} },
+      { "type": "wokwi-dht22", "id": "dht", "top": 10, "left": -20, "attrs": {} },
+      { "type": "wokwi-photoresistor-sensor", "id": "ldr", "top": 140, "left": -60, "attrs": {} },
+      { "type": "wokwi-slide-switch", "id": "rain_sw", "top": 30, "left": 40, "attrs": {} },
+      { "type": "wokwi-slide-switch", "id": "clothes_sw", "top": 100, "left": 40, "attrs": {} },
+      { "type": "wokwi-servo", "id": "servo", "top": 240, "left": -70, "attrs": {} }
+    ],
+    "connections": [
+      [ "esp:TX", "$serialMonitor:RX", "", [] ],
+      [ "esp:RX", "$serialMonitor:TX", "", [] ],
+      [ "esp:3V3", "dht:VCC", "red", [ "v0" ] ],
+      [ "esp:GND.1", "dht:GND", "black", [ "v0" ] ],
+      [ "esp:4", "dht:SDA", "green", [ "v0" ] ],
+      [ "esp:3V3", "ldr:VCC", "red", [ "v0" ] ],
+      [ "esp:GND.1", "ldr:GND", "black", [ "v0" ] ],
+      [ "esp:34", "ldr:AO", "green", [ "v0" ] ],
+      [ "esp:14", "rain_sw:2", "green", [ "v0" ] ],
+      [ "esp:GND.1", "rain_sw:1", "black", [ "v0" ] ],
+      [ "esp:27", "clothes_sw:2", "purple", [ "v0" ] ],
+      [ "esp:GND.1", "clothes_sw:1", "black", [ "v0" ] ],
+      [ "esp:5V", "servo:V+", "red", [ "v0" ] ],
+      [ "esp:GND.2", "servo:GND", "black", [ "v0" ] ],
+      [ "esp:18", "servo:PWM", "green", [ "v0" ] ]
+    ]
+  }

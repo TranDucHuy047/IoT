@@ -1,0 +1,4 @@
+PubSubClient
+ESP32Servo
+DHT sensor library
+Adafruit Unified Sensor
